@@ -29,9 +29,23 @@ with sync_playwright() as p:
         page_file = os.path.join(src, t['slug'] + '.html')
         for scheme in ('light', 'dark'):
             ctx = b.new_context(viewport={'width': W, 'height': H}, color_scheme=scheme)
+            shot = t.get('shot') or {}
+            if shot.get('route'):  # serve a CDN path from the tool's own vendored copy (file:// pages)
+                pat, local = shot['route']
+                def server(d):
+                    return lambda route, request: serve(route, d)
+                def serve(route, d):
+                    f = route.request.url.rsplit('/', 1)[-1]
+                    route.fulfill(path=os.path.join(d, f), headers={'Access-Control-Allow-Origin': '*'},
+                                  content_type='application/wasm' if f.endswith('.wasm') else 'text/javascript')
+                ctx.route(pat, server(os.path.join(src, local)))
             pg = ctx.new_page()
             pg.goto('file://' + page_file)
             pg.wait_for_timeout(1800)
+            for step in shot.get('steps', []):  # optional: put the tool in a representative state first
+                if step.get('eval'): pg.evaluate(step['eval'])
+                if step.get('wait'): pg.wait_for_function(step['wait'], timeout=60000)
+                pg.wait_for_timeout(step.get('pause', 300))
             png = pg.screenshot()
             out = os.path.join(here, 'shots', f"{t['slug']}-{scheme}.webp")
             open(out, 'wb').write(shrink(pg, png))

@@ -42,6 +42,19 @@
       "labs": ["Sketch", "Extrude and revolve", "Mass properties", "Measure"]
     },
     {
+      "slug": "step-bench", "dir": "step_bench", "name": "STEP Bench", "group": "design",
+      "accent": "#0e7490", "accentDark": "#22d3ee",
+      "blurb": "Open a STEP, IGES or STL part and measure it without a CAD program: hole diameters, fillet radii, countersink angles, distances, angles, volume and mass, exact from the CAD surfaces.",
+      "labs": ["STEP / IGES / STL", "Hole diameters", "Distances and angles", "Rounds and countersinks", "Volume and mass"],
+      "shot": {
+        "route": ["https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/*", "vendor/occt"],
+        "steps": [
+          {"eval": "window.__tool.openExample('block')", "wait": "() => window.__tool.model && document.querySelector('#busy').hidden", "pause": 500},
+          {"eval": "(() => { const t = window.__tool, b = t.model.bodies[0], cyl = d => b.faces.find(f => f.type === 'cylinder' && Math.abs(2 * f.r - d) < 1e-3); t.select(null); t.select({ kind: 'face', bi: 0, g: cyl(8), hit: [-22, 0, 0] }); t.select({ kind: 'face', bi: 0, g: cyl(6.6), hit: [14.7, 0, 0] }); })()", "pause": 400}
+        ]
+      }
+    },
+    {
       "slug": "thermo-bench", "dir": "thermo_bench", "name": "Thermo Bench", "group": "energy",
       "accent": "#c2410c", "accentDark": "#fb923c",
       "blurb": "Gas power cycles on P-v and T-s diagrams, a psychrometric chart, heat exchanger rating and sizing, and heater warm-up under thermostat or PI control.",

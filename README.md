@@ -18,6 +18,7 @@ Every tool is one self-contained HTML page: no account, no install, nothing sent
 | <img src="docs/icons/beam-bench.svg" width="40" alt=""> | **[Beam Bench](https://bi0medengr.github.io/beam-bench/)**<br>[source](https://github.com/Bi0MedEngr/beam-bench) | Shear, moment, axial force and deflection diagrams for beams and 2D frames, determinate or indeterminate, with the hand calculation written out. |
 | <img src="docs/icons/spring-bench.svg" width="40" alt=""> | **[Spring Bench](https://bi0medengr.github.io/spring-bench/)**<br>[source](https://github.com/Bi0MedEngr/spring-bench) | Compression, extension and torsion spring design: rate, corrected stresses, solid height, buckling, surge and fatigue, with a pass/fail checklist and McMaster-Carr import. |
 | <img src="docs/icons/solid-bench.svg" width="40" alt=""> | **[Solid Bench](https://bi0medengr.github.io/solid-bench/)**<br>[source](https://github.com/Bi0MedEngr/solid-bench) | A basic 3D modeler: sketch, extrude, revolve, join and cut, with exact mass properties. Imports STL, 3MF and OBJ; exports STL. |
+| <img src="docs/icons/step-bench.svg" width="40" alt=""> | **[STEP Bench](https://bi0medengr.github.io/step-bench/)**<br>[source](https://github.com/Bi0MedEngr/step-bench) | Open a STEP, IGES or STL part and measure it without a CAD program: hole diameters, fillet radii, countersink angles, distances, angles, volume and mass, exact from the CAD surfaces. |
 
 ### Heat, magnetism and electronics
 
